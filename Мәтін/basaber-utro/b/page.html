@@ -28,12 +28,12 @@ const p=(t,a,d,f=out)=>f(cl((t-a)/d));
 const heart='<svg viewBox="0 0 24 22" style="height:.8em;vertical-align:-.08em;margin-left:.12em"><path fill="#fff" d="M12 21.2C5 15.6 1 11.900 1 7.200 1 3.700 3.700 1.200 6.900 1.200c2 0 3.900 1 5.100 2.700 1.200-1.700 3.100-2.700 5.100-2.700 3.200 0 5.900 2.500 5.900 6 0 4.700-4 8.400-11 14z"/></svg>';
 const B=[
  {a:.35,b:2.75,top:690,al:'left',L:[['ДОБРОЕ',178,600,'-.035em',1.02],['УТРО!',178,600,'-.035em',1.02]]},
- {a:2.95,b:4.8,top:330,al:'left',id:'name'},
+ {a:2.95,b:4.8,top:325,al:'left',id:'name'},
  {a:6.0,b:8.05,top:1290,al:'left',c:'#fff',L:[['Мы сегодня',96,500,'-.025em',1.14],['работаем',96,500,'-.025em',1.14],['для вас '+heart,96,500,'-.025em',1.14]]},
  {a:8.75,b:11.35,top:1130,al:'left',L:[['ГРАФИК РАБОТЫ',42,600,'0',1.2],['Ежедневно, без выходных',58,450,'-.015em',1.75],['10:00 – 20:00',142,600,'-.045em',1.2]]},
  {a:11.75,b:15.0,top:1130,al:'left',L:[['НАШ АДРЕС',42,600,'0',1.75],['г. Алматы, ул. Сейфуллина, 498/1',54,500,'-.025em',1.42],['ТЦ Fashion Avenue',54,500,'-.025em',1.42],['Бутик №33',118,600,'-.04em',1.35]]}];
 B.forEach((b,i)=>{const d=document.createElement('div');d.className='t';d.style.cssText=`top:${b.top}px;text-align:${b.al};color:${b.c||'inherit'}`;
- if(b.id)d.innerHTML=`<div style="font:850 162px Ar;font-stretch:112%;letter-spacing:0;margin-left:-.06em;display:inline-flex;line-height:1.1">${[...'BASABER'].map(c=>`<span class=l style="padding:.12em .06em .16em;margin:-.12em -.0775em -.16em -.06em"><span>${c}</span></span>`).join('')}</div>`;
+ if(b.id){const q=908/1394;d.innerHTML=[["l0.png", 9, 9, 203, 258], ["l1.png", 217, 73, 192, 194], ["l2.png", 415, 73, 196, 194], ["l3.png", 615, 73, 190, 194], ["l4.png", 827, 9, 204, 258], ["l5.png", 1035, 73, 200, 194], ["l6.png", 1252, 73, 133, 190], ["l7.png", 591, 330, 220, 43]].map(([n,x,y,w,h])=>`<span class=l style="position:absolute;padding:0;margin:0;left:${(x-6)*q}px;top:${y*q}px;width:${w*q}px;height:${h*q}px"><span style="display:block"><img src=${n} style="width:100%;display:block"></span></span>`).join('')}
  else d.innerHTML=b.L.map(([s,z,w,ls,lh])=>`<span class=l style="font-size:${z}px;font-weight:${w};letter-spacing:${ls};line-height:${lh}"><span>${s}</span></span>`).join('');
  $('#txt').append(d);b.el=d;b.s=[...d.querySelectorAll('.l>span')]});
 const lg=document.createElement('div');lg.style.cssText='position:absolute;left:0;right:0;top:800px;text-align:center';
