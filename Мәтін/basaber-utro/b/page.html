@@ -37,7 +37,7 @@ B.forEach((b,i)=>{const d=document.createElement('div');d.className='t';d.style.
  else d.innerHTML=b.L.map(([s,z,w,ls,lh])=>`<span class=l style="font-size:${z}px;font-weight:${w};letter-spacing:${ls};line-height:${lh}"><span>${s}</span></span>`).join('');
  $('#txt').append(d);b.el=d;b.s=[...d.querySelectorAll('.l>span')]});
 const lg=document.createElement('div');lg.style.cssText='position:absolute;left:0;right:0;top:800px;text-align:center';
-lg.innerHTML='<img src=logo.png style="width:780px;display:block;margin:auto"><div style="font:500 34px Ar;letter-spacing:.06em;margin-top:26px">ALMATY</div>';$('#txt').append(lg);
+lg.innerHTML='<img src=logo.png style="width:780px;display:block;margin:auto">';$('#txt').append(lg);
 // камера: t, x,y,w,h кадра на экране, центр фото (в исх. пикс 1206x2048) и ширина обзора
 const F=[0,0,1080,1920],C1=[90,640,900,1130],C2=[90,270,900,790];
 const K=[[0,F,[660,1000,1060]],[2.9,F,[640,1010,960]]];
