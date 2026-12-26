@@ -20,5 +20,7 @@ h=h.point(lambda v:255 if v==0 else 0).filter(ImageFilter.MaxFilter(5)).resize(l
 l.paste(W,(0,0),ImageChops.lighter(m,h))
 d.text(P,t,fill=R,**T)
 d.text((c,y+p(204)),'Размер '+sz,font=f('ExtraBold',56),fill=W,anchor='mm',stroke_width=p(6),stroke_fill=K)
+if o.endswith('.png'):  # видеоға арналған мөлдір қабат (ffmpeg overlay)
+    l.resize(im.size,Image.LANCZOS).save(o);sys.exit()
 im.paste(l.resize(im.size,Image.LANCZOS),(0,0),l.resize(im.size,Image.LANCZOS))
 im.save(o,quality=96,subsampling=0,icc_profile=icc)
