@@ -7,7 +7,7 @@ for i,cx in ((1,.5),(2,.525)):
     im=Image.open(f"Бастапқы/krossovka{i}.jpg");w=im.height*W/H;a=min(max(im.width*cx-w/2,0),im.width-w)
     im=im.resize((W,H),Image.LANCZOS,box=(a,0,a+w,im.height))
     L=Image.new("RGBA",(W*2,H*2),K+(0,));d=ImageDraw.Draw(L)  # 2x — жиегі тегіс болуы үшін
-    f=F(92,750);p,q="Цена: ","13 595 тг";x=W-(f.getlength(p+q))/2;y=2*290
+    f=F(92,750);p,q="Цена: ","16 990 тг";x=W-(f.getlength(p+q))/2;y=2*290
     d.text((x,y),p+q,font=f,fill="white",anchor="ls",stroke_width=11,stroke_fill=K)
     x0=x+f.getlength(p);d.line((x0-8,y-30,x0+f.getlength(q)+8,y-30),fill=R,width=9)
     f=F(236,900);t="9 990 тг"
