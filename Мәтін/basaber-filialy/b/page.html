@@ -31,24 +31,28 @@ function add(e,a,b,st){$('#txt').append(e);items.push({e,a,b,st,s:[...e.querySel
 const ic=(s,d)=>`<svg width=${s} height=${s} viewBox="0 0 24 24" fill=none stroke=#191817 stroke-width=2 style="margin-right:.42em">${d}</svg>`;
 const pin=s=>ic(s,'<path d="M12 22s7.500-7 7.500-12.500a7.500 7.500 0 0 0-15 0C4.500 15 12 22 12 22z"/><circle cx=12 cy=9.500 r=2.600 />');
 const ig=s=>ic(s,'<rect x=3 y=3 width=18 height=18 rx=5.200 /><circle cx=12 cy=12 r=4.200 /><circle cx=17.200 cy=6.800 r=.6 fill=#191817 />');
+const clk=s=>ic(s,'<circle cx=12 cy=12 r=9 /><path d="M12 7v5.300l3.400 2"/>');
 const T={a:2.9,s:7.3,f:11.5,end:16};
 // 1
 logo(90,330,900,.25,T.a-.15); txt(90,585,88,600,'МЫ ЖДЁМ ВАС!',.95,T.a-.1,{w:900});
 // 2
-logo(90,1090,560,T.a+.85,T.s-.05);
-txt(86,1205,112,500,'ALMATY',T.a+1,T.s,{ls:'-.03em'});
-txt(90,1378,50,500,[pin(50)+'Сейфуллина 498/1','<i style="width:71px"></i>ТЦ Fashion Avenue, бутик 33'],T.a+1.15,T.s+.03);
-txt(90,1525,50,600,ig(50)+'@basaber.almaty',T.a+1.4,T.s+.06);
+logo(90,1010,560,T.a+.85,T.s-.05);
+txt(86,1122,112,500,'ALMATY',T.a+1,T.s,{ls:'-.03em'});
+txt(90,1290,50,500,pin(50)+'Сейфуллина 498/1',T.a+1.15,T.s+.03);
+txt(161,1354,50,500,'ТЦ Fashion Avenue, бутик 33',T.a+1.22,T.s+.04);
+txt(90,1444,50,500,clk(50)+'10:00–20:00',T.a+1.3,T.s+.05);
+txt(90,1530,50,600,ig(50)+'@basaber.almaty',T.a+1.4,T.s+.06);
 // 3
-logo(90,1090,560,T.s+.65,T.f-.05);
-txt(86,1205,112,500,'ASTANA',T.s+.8,T.f,{ls:'-.03em'});
-txt(90,1378,50,500,pin(50)+'Тұран 34Б',T.s+.95,T.f+.03);
-txt(90,1470,50,600,ig(50)+'@basaber.astana',T.s+1.15,T.f+.06);
+logo(90,1010,560,T.s+.65,T.f-.05);
+txt(86,1122,112,500,'ASTANA',T.s+.8,T.f,{ls:'-.03em'});
+txt(90,1290,50,500,pin(50)+'Тұран 34Б',T.s+.95,T.f+.03);
+txt(90,1376,50,500,clk(50)+'10:00–21:00',T.s+1.05,T.f+.05);
+txt(90,1462,50,600,ig(50)+'@basaber.astana',T.s+1.15,T.f+.06);
 // 4
 logo(190,270,700,T.f+.6,99);
 txt(90,480,62,600,['ЖДЁМ ВАС','В НАШИХ МАГАЗИНАХ!'],T.f+.85,99,{w:900});
-[[60,'ALMATY',['Сейфуллина 498/1','ТЦ Fashion Avenue,','бутик 33'],'@basaber.almaty'],[555,'ASTANA',['Тұран 34Б'],'@basaber.astana']].forEach(([x,c,ad,h],i)=>{const d=T.f+1.05+i*.12;
- txt(x,1330,60,600,c,d,99);txt(x,1414,38,500,h,d+.1,99);txt(x,1476,38,450,ad,d+.2,99)});
+[[60,'ALMATY',['Сейфуллина 498/1','ТЦ Fashion Avenue,','бутик 33'],'@basaber.almaty','10:00–20:00'],[555,'ASTANA',['Тұран 34Б'],'@basaber.astana','10:00–21:00']].forEach(([x,c,ad,h,tm],i)=>{const d=T.f+1.05+i*.12;
+ txt(x,1330,60,600,c,d,99);txt(x,1414,38,500,h,d+.1,99);txt(x,1470,38,500,tm,d+.15,99);txt(x,1526,38,450,ad,d+.2,99)});
 const box=(e,x,y,w,h)=>{e.style.left=x+'px';e.style.top=y+'px';e.style.width=w+'px';e.style.height=h+'px'};
 window.seek=t=>{
  items.forEach(o=>{const v=t>=o.a&&t<o.b+.5;o.e.style.visibility=v?'visible':'hidden';if(!v)return;
@@ -57,11 +61,11 @@ window.seek=t=>{
  let k=p(t,.5,1.1,io),z=p(t,T.a-.1,.9,io);const sh=$('#shoes');sh.style.visibility=t<T.a+1?'visible':'hidden';
  box(sh,0,mix(1920,800,k)-z*500,1080,1120);sh.firstChild.style.transform=`scale(${1.16-.03*t})`;
  // Алматы: поднимается на весь экран, затем сжимается вверх
- const pa=$('#pa'),ps=$('#ps');let y=mix(1920,0,p(t,T.a-.1,.9,io)),h=mix(1920,1010,p(t,T.a+.55,.95,io));
+ const pa=$('#pa'),ps=$('#ps');let y=mix(1920,0,p(t,T.a-.1,.9,io)),h=mix(1920,930,p(t,T.a+.55,.95,io));
  const sw=p(t,T.s,1,io),f=p(t,T.f,1,io);
  pa.style.visibility=t>T.a-.1?'visible':'hidden';ps.style.visibility=t>T.s?'visible':'hidden';
- if(t<T.f){box(pa,-420*sw,y,1080,h);box(ps,1080*(1-sw),0,1080,1010)}
- else{box(ps,mix(0,555,f),mix(0,690,f),mix(1080,465,f),mix(1010,590,f));box(pa,mix(-1080,60,f),690,465,590)}
+ if(t<T.f){box(pa,-420*sw,y,1080,h);box(ps,1080*(1-sw),0,1080,930)}
+ else{box(ps,mix(0,555,f),mix(0,690,f),mix(1080,465,f),mix(930,590,f));box(pa,mix(-1080,60,f),690,465,590)}
  pa.firstChild.style.transform=`scale(${1.12-.012*(t-T.a)}) `;
  ps.firstChild.style.transform=`translateX(${t<T.f?-14*(1-sw):0}%) scale(${1.02+.012*(t-T.s)})`;
  const g=Math.floor(t*12);$('#grain').style.transform=`translate(${g*73%190}px,${g*47%190}px)`;
