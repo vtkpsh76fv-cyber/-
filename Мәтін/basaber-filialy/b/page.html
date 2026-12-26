@@ -1,0 +1,68 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:On;src:url(onest-cyrillic-ext-wght-normal.woff2);font-weight:100 900;unicode-range:U+0460-052F}
+@font-face{font-family:On;src:url(onest-cyrillic-wght-normal.woff2);font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:On;src:url(onest-latin-wght-normal.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#ecebe7;font-family:On;color:#191817;position:relative}
+.ph{position:absolute;overflow:hidden;background:#bbb}.ph img{position:absolute;width:100%;height:100%;object-fit:cover}
+.city img{filter:grayscale(1) contrast(1.06) brightness(1.02)}
+.logo{position:absolute}.m{display:block;overflow:hidden}.m>*{display:block}
+.logo .m{position:absolute}.logo img{width:100%}
+.t{position:absolute;white-space:nowrap}.t .m{padding:.1em 0 .18em;margin:-.1em 0 -.18em}.t .m>span{display:inline-flex;align-items:center}
+.t .m+.m{margin-top:-.28em}
+svg{flex:none}
+#grain{position:absolute;inset:-200px;opacity:.07;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0 0 0 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+</style><body>
+<div class=ph id=shoes><img src=shoes.jpg></div>
+<div class="ph city" id=pa><img src=almaty.jpg></div>
+<div class="ph city" id=ps><img src=astana.jpg></div>
+<div id=txt></div><div id=grain></div>
+<script>
+const $=s=>document.querySelector(s),cl=x=>Math.min(1,Math.max(0,x)),mix=(a,b,k)=>a+(b-a)*k;
+const io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,out=x=>1-(1-x)**4;
+const p=(t,a,d,f=out)=>f(cl((t-a)/d));
+const G=[[0,9,9,203,258],[1,217,73,192,194],[2,415,73,196,194],[3,615,73,190,194],[4,827,9,204,258],[5,1035,73,200,194],[6,1252,73,133,190]];
+const items=[];
+function logo(x,y,w,a,b){const q=w/1376,e=document.createElement('div');e.className='logo';e.style.cssText=`left:${x}px;top:${y}px`;
+ e.innerHTML=G.map(([n,X,Y,W,H])=>`<span class=m style="left:${(X-9)*q}px;top:${(Y-9)*q}px;width:${W*q}px;height:${H*q}px"><img src=l${n}.png></span>`).join('');add(e,a,b,.05)}
+function txt(x,y,size,wt,h,a,b,o={}){const e=document.createElement('div');e.className='t';e.style.cssText=`left:${x}px;top:${y}px;font-size:${size}px;font-weight:${wt};letter-spacing:${o.ls||'-.02em'};line-height:1.2;${o.w?`width:${o.w}px;text-align:center`:''}`;
+ e.innerHTML=[].concat(h).map(s=>`<span class=m><span>${s}</span></span>`).join('');add(e,a,b,.1)}
+function add(e,a,b,st){$('#txt').append(e);items.push({e,a,b,st,s:[...e.querySelectorAll('.m>*')]})}
+const ic=(s,d)=>`<svg width=${s} height=${s} viewBox="0 0 24 24" fill=none stroke=#191817 stroke-width=2 style="margin-right:.42em">${d}</svg>`;
+const pin=s=>ic(s,'<path d="M12 22s7.500-7 7.500-12.500a7.500 7.500 0 0 0-15 0C4.500 15 12 22 12 22z"/><circle cx=12 cy=9.500 r=2.600 />');
+const ig=s=>ic(s,'<rect x=3 y=3 width=18 height=18 rx=5.200 /><circle cx=12 cy=12 r=4.200 /><circle cx=17.200 cy=6.800 r=.6 fill=#191817 />');
+const T={a:2.9,s:7.3,f:11.5,end:16};
+// 1
+logo(90,330,900,.25,T.a-.15); txt(90,585,88,600,'МЫ ЖДЁМ ВАС!',.95,T.a-.1,{w:900});
+// 2
+logo(90,1090,560,T.a+.85,T.s-.05);
+txt(86,1205,112,500,'ALMATY',T.a+1,T.s,{ls:'-.03em'});
+txt(90,1378,50,500,[pin(50)+'Сейфуллина 498/1','<i style="width:71px"></i>ТЦ Fashion Avenue, бутик 33'],T.a+1.15,T.s+.03);
+txt(90,1525,50,600,ig(50)+'@basaber.almaty',T.a+1.4,T.s+.06);
+// 3
+logo(90,1090,560,T.s+.65,T.f-.05);
+txt(86,1205,112,500,'ASTANA',T.s+.8,T.f,{ls:'-.03em'});
+txt(90,1378,50,500,pin(50)+'Тұран 34Б',T.s+.95,T.f+.03);
+txt(90,1470,50,600,ig(50)+'@basaber.astana',T.s+1.15,T.f+.06);
+// 4
+logo(190,270,700,T.f+.6,99);
+txt(90,480,62,600,['ЖДЁМ ВАС','В НАШИХ МАГАЗИНАХ!'],T.f+.85,99,{w:900});
+[[60,'ALMATY',['Сейфуллина 498/1','ТЦ Fashion Avenue,','бутик 33'],'@basaber.almaty'],[555,'ASTANA',['Тұран 34Б'],'@basaber.astana']].forEach(([x,c,ad,h],i)=>{const d=T.f+1.05+i*.12;
+ txt(x,1330,60,600,c,d,99);txt(x,1414,38,500,h,d+.1,99);txt(x,1476,38,450,ad,d+.2,99)});
+const box=(e,x,y,w,h)=>{e.style.left=x+'px';e.style.top=y+'px';e.style.width=w+'px';e.style.height=h+'px'};
+window.seek=t=>{
+ items.forEach(o=>{const v=t>=o.a&&t<o.b+.5;o.e.style.visibility=v?'visible':'hidden';if(!v)return;
+  o.s.forEach((s,i)=>{const k=p(t,o.a+i*o.st,.9),q=p(t,o.b+i*.015,.4,x=>x*x*x);s.style.transform=`translateY(${(1-k)*150-q*150}%)`})});
+ // кроссовки
+ let k=p(t,.5,1.1,io),z=p(t,T.a-.1,.9,io);const sh=$('#shoes');sh.style.visibility=t<T.a+1?'visible':'hidden';
+ box(sh,0,mix(1920,800,k)-z*500,1080,1120);sh.firstChild.style.transform=`scale(${1.16-.03*t})`;
+ // Алматы: поднимается на весь экран, затем сжимается вверх
+ const pa=$('#pa'),ps=$('#ps');let y=mix(1920,0,p(t,T.a-.1,.9,io)),h=mix(1920,1010,p(t,T.a+.55,.95,io));
+ const sw=p(t,T.s,1,io),f=p(t,T.f,1,io);
+ pa.style.visibility=t>T.a-.1?'visible':'hidden';ps.style.visibility=t>T.s?'visible':'hidden';
+ if(t<T.f){box(pa,-420*sw,y,1080,h);box(ps,1080*(1-sw),0,1080,1010)}
+ else{box(ps,mix(0,555,f),mix(0,690,f),mix(1080,465,f),mix(1010,590,f));box(pa,mix(-1080,60,f),690,465,590)}
+ pa.firstChild.style.transform=`scale(${1.12-.012*(t-T.a)}) `;
+ ps.firstChild.style.transform=`translateX(${t<T.f?-14*(1-sw):0}%) scale(${1.02+.012*(t-T.s)})`;
+ const g=Math.floor(t*12);$('#grain').style.transform=`translate(${g*73%190}px,${g*47%190}px)`;
+};seek(0)</script>
