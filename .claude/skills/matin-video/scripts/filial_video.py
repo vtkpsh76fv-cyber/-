@@ -34,9 +34,9 @@ def big(n,city,ad):
 def small(n,t):
     c=Image.new("RGB",(880,170),"white");logo(c,n,20,15,140);paste_h(c,f"Бастапқы/{n}_инста.png",180,56,58)
     ImageDraw.Draw(c).text((184,132),t,font=F(38,600),fill=(70,76,86),anchor="ls");return shadow(c,38)
-def title():
+def title(l1="НАШИ",l2="ФИЛИАЛЫ",p=140):
     o=Image.new("RGBA",(1000,420),(0,0,0,0));d=ImageDraw.Draw(o)
-    d.text((500,150),"НАШИ",font=F(140,900),fill="white",anchor="ms");d.text((500,290),"ФИЛИАЛЫ",font=F(140,900),fill="white",anchor="ms")
+    d.text((500,150),l1,font=F(p,900),fill="white",anchor="ms");d.text((500,290),l2,font=F(p,900),fill="white",anchor="ms")
     d.text((500,375),"Алматы  •  Астана",font=F(56,600),fill="white",anchor="ms");return o
 C=canvas();T=title()
 A=big("almaty","Алматы","Сейфуллина 498/1");B=big("astana","Астана","Туран 34 Б")
@@ -67,6 +67,8 @@ if sys.argv[1]=="sketch":
         r.paste(Image.fromarray(frame(t)).resize((540,960),Image.LANCZOS),(10+j*550,10));en=(CUT+[DUR])[j+1]
         d.text((16+j*550,1022),f"{j+1}-кадр · {CUT[j]:g}–{en:g} сек",font=F(34,600),fill="white",anchor="ls")
     r.save("Раскадровка/филиал_видео_раскадровка.jpg",quality=90)
+elif sys.argv[1]=="cover":
+    fr=bg(0,0).copy();put(fr,title("БІЗДІҢ","ФИЛИАЛДАР",128),390,1);Image.fromarray(fr).save("Дайын/филиалдар_обложка.jpg",quality=94)
 else:
     os.makedirs(".matin",exist_ok=True);sr=48000;x=np.zeros(int(DUR*sr));g=np.random.default_rng(4)
     for t in CUT[1:]:
