@@ -1,0 +1,16 @@
+{
+ "name": "krossovka",
+ "lang": "kk",
+ "look": "foto",
+ "voice": {"engine": "piper", "speaker": 2, "speed": 1.1},
+ "theme": {"accent": "#D9577F"},
+ "cover": {"photo": "Бастапқы/krossovka2.jpg", "title": "Қызғылт\nкроссовка", "price": "9 990 ₸", "note": "Өлшемі 36–41"},
+ "scenes": [
+  {"kind": "hook", "photo": "Бастапқы/krossovka2.jpg", "title": "Қызғылт\nкроссовка", "text": "Қызғылт кроссовка іздеп жүрсіз бе?"},
+  {"kind": "say", "photo": "Бастапқы/krossovka1.jpg", "title": "Нәзік түс\nыңғайлы", "text": "Нәзік түс, күнделікті киюге ыңғайлы."},
+  {"kind": "say", "photos": ["Бастапқы/krossovka1.jpg", "Бастапқы/krossovka2.jpg"], "title": "2 түрі бар", "text": "Екі түрі бар."},
+  {"kind": "say", "photo": "Бастапқы/krossovka1.jpg", "title": "Өлшемдері", "sizes": [36, 37, 38, 39, 40, 41], "text": "Өлшемдері 36-дан 41-ге дейін.", "tts": "Өлшемдері отыз алтыдан қырық бірге дейін."},
+  {"kind": "say", "photo": "Бастапқы/krossovka2.jpg", "title": "Бағасы", "price": "9 990 ₸", "text": "Бағасы 9990 теңге.", "tts": "Бағасы тоғыз мың тоғыз жүз тоқсан теңге."},
+  {"kind": "cta", "photo": "Бастапқы/krossovka1.jpg", "title": "Ұнады ма?", "button": "Тапсырыс беру", "text": "Тапсырыс беру үшін бізге жазыңыз!"}
+ ]
+}

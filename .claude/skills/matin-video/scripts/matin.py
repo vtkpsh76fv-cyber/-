@@ -708,6 +708,9 @@ def make_sfx(plan, tl, path):
 
 # ---------------------------------------------------------------- раскадровка / рендер
 def make_renderer(plan, tl):
+    if plan.get("look") == "foto":
+        import foto
+        return foto.Renderer(plan, tl)
     if plan.get("look") == "altyn":
         import altyn
         return altyn.Renderer(plan, tl)
@@ -730,6 +733,9 @@ def cmd_raskadrovka(a):
             M.guides(fr)
             frames.append(fr)
             labels.append("%.1f с · %s" % (tt, sc.get("kind", "say")))
+    if plan.get("look") == "foto":
+        frames.append(r.cover())
+        labels.append("обложка")
     p = M.sheet(frames[:12], labels[:12], os.path.join(M.DIRS["sketch"], name + "_раскадровка.jpg"))
     print("раскадровка: " + p)
     print("сары сызық = қауіпсіз рамка, қызыл = Instagram батырмалары (видеода көрінбейді)")
@@ -790,7 +796,10 @@ def cmd_render(a):
 
 def cmd_oblozhka(a):
     plan, name, wd, tl = load_all(a.plan)
-    import tech
+    if plan.get("look") == "foto":
+        import foto as tech
+    else:
+        import tech
     os.makedirs(M.DIRS["out"] if "out" in M.DIRS else "Дайын", exist_ok=True)
     out = os.path.join("Дайын", name + "_обложка.jpg")
     print("обложка: " + tech.render_cover(plan, tl, out))
