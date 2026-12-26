@@ -1,0 +1,73 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:On;src:url(onest-cyrillic-ext-wght-normal.woff2);font-weight:100 900;unicode-range:U+0460-052F}
+@font-face{font-family:On;src:url(onest-cyrillic-wght-normal.woff2);font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:On;src:url(onest-latin-wght-normal.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#ecebe7;font-family:On;color:#191817;position:relative}
+.ph{position:absolute;overflow:hidden;background:#bbb}.ph img{position:absolute;width:100%;height:100%;object-fit:cover}
+.city img{filter:saturate(.88) contrast(1.04)}
+.logo{position:absolute}.m{display:block;overflow:hidden}.m>*{display:block}
+.logo .m{position:absolute}.logo img{width:100%}
+.t{position:absolute;white-space:nowrap}.t .m{padding:.1em .08em .18em;margin:-.1em -.08em -.18em}.t .m>span{display:inline-flex;align-items:center}
+.t .m+.m{margin-top:-.28em}
+svg{flex:none}
+#grain{position:absolute;inset:-200px;opacity:.07;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0 0 0 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+</style><body>
+<div class=ph id=shoes><img src=shoes.jpg></div>
+<div class="ph city" id=a1><img src=alm2.jpg></div>
+<div class="ph city" id=a2><img src=alm1.jpg></div>
+<div class="ph city" id=s1><img src=ast2.jpg></div>
+<div class="ph city" id=s2><img src=ast1.jpg></div>
+<div id=txt></div><div id=grain></div>
+<script>
+const $=s=>document.querySelector(s),cl=x=>Math.min(1,Math.max(0,x)),mix=(a,b,k)=>a+(b-a)*k;
+const io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,out=x=>1-(1-x)**4;
+const p=(t,a,d,f=out)=>f(cl((t-a)/d));
+const G=[[0,9,9,203,258],[1,217,73,192,194],[2,415,73,196,194],[3,615,73,190,194],[4,827,9,204,258],[5,1035,73,200,194],[6,1252,73,133,190]];
+const items=[];
+function logo(x,y,w,a,b){const q=w/1376,e=document.createElement('div');e.className='logo';e.style.cssText=`left:${x}px;top:${y}px`;
+ e.innerHTML=G.map(([n,X,Y,W,H])=>`<span class=m style="left:${(X-9)*q}px;top:${(Y-9)*q}px;width:${W*q}px;height:${H*q}px"><img src=l${n}.png></span>`).join('');add(e,a,b,.05)}
+function txt(x,y,size,wt,h,a,b,o={}){const e=document.createElement('div');e.className='t';e.style.cssText=`left:${x}px;top:${y}px;font-size:${size}px;font-weight:${wt};letter-spacing:${o.ls||'-.02em'};line-height:1.2;${o.w?`width:${o.w}px;text-align:center`:''}`;
+ e.innerHTML=[].concat(h).map(s=>`<span class=m><span>${s}</span></span>`).join('');add(e,a,b,.1)}
+function add(e,a,b,st){$('#txt').append(e);items.push({e,a,b,st,s:[...e.querySelectorAll('.m>*')]})}
+const ic=(s,d)=>`<svg width=${s} height=${s} viewBox="0 0 24 24" fill=none stroke=#191817 stroke-width=2 style="margin-right:.42em">${d}</svg>`;
+const pin=s=>ic(s,'<path d="M12 22s7.500-7 7.500-12.500a7.500 7.500 0 0 0-15 0C4.500 15 12 22 12 22z"/><circle cx=12 cy=9.500 r=2.600 />');
+const ig=s=>ic(s,'<rect x=3 y=3 width=18 height=18 rx=5.200 /><circle cx=12 cy=12 r=4.200 /><circle cx=17.200 cy=6.800 r=.6 fill=#191817 />');
+const clk=s=>ic(s,'<circle cx=12 cy=12 r=9 /><path d="M12 7v5.300l3.400 2"/>');
+const T={a:2.9,s:7.3,f:11.5,end:16};
+// 1
+logo(90,330,900,.25,T.a-.15); txt(90,585,88,600,'МЫ ЖДЁМ ВАС!',.95,T.a-.1,{w:900});
+// 2
+logo(90,975,400,T.a+.85,T.s-.05);
+txt(78,1066,224,700,'ALMATY',T.a+1,T.s,{ls:'-.045em'});
+txt(90,1370,54,500,pin(54)+'Сейфуллина 498/1',T.a+1.15,T.s+.03);
+txt(167,1438,54,500,'ТЦ Fashion Avenue, бутик 33',T.a+1.22,T.s+.04);
+txt(90,1536,54,600,ig(54)+'@basaber.almaty',T.a+1.4,T.s+.06);
+// 3
+logo(90,975,400,T.s+.65,T.f-.05);
+txt(78,1066,224,700,'ASTANA',T.s+.8,T.f,{ls:'-.045em'});
+txt(90,1370,54,500,pin(54)+'Тұран 34Б',T.s+.95,T.f+.03);
+txt(90,1468,54,600,ig(54)+'@basaber.astana',T.s+1.15,T.f+.06);
+// 4
+logo(190,270,700,T.f+.6,99);
+txt(90,480,62,600,['ЖДЁМ ВАС','В НАШИХ МАГАЗИНАХ!'],T.f+.85,99,{w:900});
+[[60,'ALMATY',['Сейфуллина 498/1','ТЦ Fashion Avenue,','бутик 33'],'@basaber.almaty'],[555,'ASTANA',['Тұран 34Б'],'@basaber.astana']].forEach(([x,c,ad,h],i)=>{const d=T.f+1.05+i*.12;
+ txt(x,1330,60,600,c,d,99);txt(x,1416,42,600,h,d+.1,99);txt(x,1484,42,450,ad,d+.2,99)});
+const box=(e,x,y,w,h)=>{e.style.left=x+'px';e.style.top=y+'px';e.style.width=w+'px';e.style.height=h+'px'};
+window.seek=t=>{
+ items.forEach(o=>{const v=t>=o.a&&t<o.b+.5;o.e.style.visibility=v?'visible':'hidden';if(!v)return;
+  o.s.forEach((s,i)=>{const k=p(t,o.a+i*o.st,.9),q=p(t,o.b+i*.015,.4,x=>x*x*x);s.style.transform=`translateY(${(1-k)*150-q*150}%)`})});
+ // кроссовки
+ let k=p(t,.5,1.1,io),z=p(t,T.a-.1,.9,io);const sh=$('#shoes');sh.style.visibility=t<T.a+1?'visible':'hidden';
+ box(sh,0,mix(1920,800,k)-z*500,1080,1120);sh.firstChild.style.transform=`scale(${1.16-.03*t})`;
+ // карточки магазинов: Алматы снизу, Астана справа, в финале по одной от каждого
+ const f=p(t,T.f,1,io),I=[['a1',60,250,0],['a2',555,300,.1],['s1',60,250,.0],['s2',555,300,.1]];
+ I.forEach(([id,x,y,d],i)=>{const e=$('#'+id),A=i<2;let X=x,Y=y,H=620;
+  if(A){Y=mix(2000,y,p(t,T.a+d,1,io));X=x-1100*p(t,T.s+d,1,io)}else X=x+1100*(1-p(t,T.s+.05+d,1,io));
+  if(id=='a1'&&t>=T.f){X=mix(-1040,60,f);Y=690;H=590}
+  if(id=='s1'&&t>=T.f){X=mix(60,555,f);Y=mix(250,690,f);H=mix(620,590,f)}
+  if(id=='s2')X+=1100*p(t,T.f,.9,io);
+  box(e,X,Y,465,H);e.style.visibility=(X>-470&&X<1080&&Y<1920)?'visible':'hidden';
+  e.firstChild.style.transform=`scale(${1.1-.012*(t-(A?T.a:T.s))*(t<T.f?1:.8)})`});
+ const g=Math.floor(t*12);$('#grain').style.transform=`translate(${g*73%190}px,${g*47%190}px)`;
+};seek(0)</script>
